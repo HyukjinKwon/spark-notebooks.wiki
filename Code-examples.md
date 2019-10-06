@@ -16,7 +16,7 @@ scala> sql("SELECT * FROM range(1000000)").collect()
 ```
 
 ```R
-> // Takes around around 8 seconds
+> # Takes around around 8 seconds
 > collect(sql("SELECT * FROM range(1000000)"))
 ```
 
@@ -29,6 +29,6 @@ scala> ds.mapPartitions(iter => Iterator(iter.map(_.toLong).sum)).count()
 
 ```r
 > df <- createDataFrame(lapply(seq(100000), function(e) list(value=e)))
-> // Takes around 10 seconds
+> # Takes around 10 seconds
 > count(dapply(df, function(x) { data.frame(value = sum(x$value)) }, schema(df)))
 ```
