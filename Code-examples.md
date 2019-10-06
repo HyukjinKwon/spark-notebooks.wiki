@@ -22,11 +22,13 @@ scala> sql("SELECT * FROM range(1000000)").collect()
 
 
 ```scala
-scala> // Takes around 0.1 seconds
-scala> val ds = sql("SELECT * FROM range(1000000)").as[Long]
-scala> ds.mapPartitions( iter => Iterator(iter.sum)).count()
+scala> val ds = (1L to 100000L).toDS
+scala> // Takes around 0.8 seconds
+scala> ds.mapPartitions(iter => Iterator(iter.map(_.toLong).sum)).count()
 ```
 
-```
-
+```r
+> df <- createDataFrame(lapply(seq(100000), function(e) list(value=e)))
+> // Takes around 10 seconds
+> count(dapply(df, function(x) { data.frame(value = sum(x$value)) }, schema(df)))
 ```
