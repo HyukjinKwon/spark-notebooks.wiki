@@ -116,6 +116,8 @@ SparkDataFrame[value:int]
 +               function(rdf) {
 +                 data.frame(rdf$gear + 1)
 +               })
+```
+```
    rdf.gear...1
 1             5
 2             5
