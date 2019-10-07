@@ -159,9 +159,11 @@ Error in gapplyInternal(x, func, NULL) :
 ```
 
 ```r
-RecordBatchStreamWriter(connStream, batch$schema)  # Here, looks there's no way to use socket.
+# Here, looks there's no way to use socket.
+RecordBatchStreamWriter(connStream, batch$schema)
 ```
 
 ```r
-RecordBatchStreamReader(connStream)$batches()  # Here, looks there's no way to use socket.
+# Here, looks there's no way to use socket.
+RecordBatchStreamReader(connStream)$batches()
 ```
