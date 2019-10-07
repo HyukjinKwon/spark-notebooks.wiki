@@ -93,13 +93,49 @@ SparkDataFrame[value:int]
 
 ```r
 > df <- createDataFrame(mtcars)
-> gapply(df,
+> df <- gapply(df,
 +        "gear",
 +        function(key, group) {
 +          data.frame(gear = key[[1]], disp = mean(group$disp) > group$disp)
 +        },
 +        structType("gear double, disp boolean")))
 > collect(df)
+   gear  disp
+1     4 FALSE
+2     4 FALSE
+3     4  TRUE
+4     4 FALSE
+5     4 FALSE
+```
+
+## dapplyCollect
+
+```r
+> df <- createDataFrame(mtcars)
+> dapplyCollect(df,
++               function(rdf) {
++                 data.frame(rdf$gear + 1)
++               },
++               structType("gear double"))
+   gear
+1     5
+2     5
+3     5
+4     4
+5     4
+...
+```
+
+## gapplyCollect
+
+```r
+> df <- createDataFrame(mtcars)
+> gapplyCollect(df,
++               "gear",
++               function(key, group) {
++                 data.frame(gear = key[[1]], disp = mean(group$disp) > group$disp)
++               },
++               structType("gear double, disp boolean")))
    gear  disp
 1     4 FALSE
 2     4 FALSE
