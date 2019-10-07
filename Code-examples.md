@@ -157,3 +157,11 @@ Error in dapplyInternal(x, func, NULL) :
 Error in gapplyInternal(x, func, NULL) :
   Arrow optimization does not support 'gapplyCollect' yet. Please disable Arrow optimization or use 'collect' and 'gapply' APIs instead.
 ```
+
+```r
+RecordBatchStreamWriter(connStream, batch$schema)  # Here, looks there's no way to use socket.
+```
+
+```r
+RecordBatchStreamReader(connStream)$batches()  # Here, looks there's no way to use socket.
+```
